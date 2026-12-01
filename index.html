@@ -79,11 +79,11 @@
   .sheet h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:20px 0 8px}
   .close{float:right;font:inherit;border:1px solid var(--border);background:transparent;color:var(--muted);
     border-radius:8px;padding:4px 10px;cursor:pointer}
-  .cmd{display:flex;gap:8px;align-items:center;background:var(--code-bg);border-radius:10px;padding:10px 12px;
-    font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
-  .cmd code{flex:1;white-space:nowrap}
-  .copy{font:inherit;font-family:inherit;font-size:12px;border:1px solid var(--border);background:var(--surface);
-    color:var(--ink);border-radius:7px;padding:4px 10px;cursor:pointer;flex:none}
+  a.install{display:inline-block;margin-top:18px;padding:11px 22px;border-radius:10px;background:var(--clay);
+    color:var(--clay-ink);font-weight:600;text-decoration:none}
+  a.install:hover{filter:brightness(1.06)}
+  a.install:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .help{color:var(--muted);font-size:13px;margin:10px 0 0}
   ol.steps{margin:0;padding-left:20px}
   ol.steps li{margin:4px 0}
   ul.files{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
@@ -106,8 +106,8 @@
       <a href="https://github.com/otsono/Peptide">Peptide</a> launches the game: training tools,
       overlays, stream helpers. Everything here is open source and read by a person before it is listed.</p>
     <div class="how" aria-label="How to use one">
-      <div class="step"><b>1</b> Open Peptide and choose <strong>Injections</strong></div>
-      <div class="step"><b>2</b> Press <strong>Install</strong> on the one you want</div>
+      <div class="step"><b>1</b> Pick one and press <strong>Install in Peptide</strong></div>
+      <div class="step"><b>2</b> Peptide opens and asks: say <strong>Install</strong></div>
       <div class="step"><b>3</b> Tick it, then launch a game</div>
     </div>
   </header>
@@ -149,6 +149,7 @@
 <script>
 (function () {
   var REPO = "https://github.com/otsono/Peptide-Injections";
+  var PEPTIDE = "https://github.com/otsono/Peptide";
   var GAMES = { fraymakers: "Fraymakers", ssf2: "SSF2" };
 
   var all = [];             // every injection the index lists
@@ -223,20 +224,6 @@
       (shown.length === all.length ? "" : " of " + all.length);
   }
 
-  function command(text) {
-    var row = el("div", "cmd");
-    row.appendChild(el("code", "", text));
-    var copy = el("button", "copy", "Copy");
-    copy.addEventListener("click", function () {
-      navigator.clipboard.writeText(text).then(function () {
-        copy.textContent = "Copied";
-        setTimeout(function () { copy.textContent = "Copy"; }, 1400);
-      });
-    });
-    row.appendChild(copy);
-    return row;
-  }
-
   function open(injection) {
     var body = document.getElementById("sheet-body");
     body.textContent = "";
@@ -253,13 +240,15 @@
       body.appendChild(el("div", "note", "This one changes what a match computes. Online, both players need it or the match falls out of step."));
     }
 
-    body.appendChild(el("h3", "", "Install"));
-    var steps = el("ol", "steps");
-    ["Open Peptide and choose Injections.", "Find “" + injection.name + "” and press Install.", "Tick it and launch a game."]
-      .forEach(function (text) { steps.appendChild(el("li", "", text)); });
-    body.appendChild(steps);
-    body.appendChild(el("h3", "", "Or from a terminal"));
-    body.appendChild(command("peptide injection get " + injection.id));
+    var install = el("a", "install", "Install in Peptide");
+    install.href = "peptide://install/" + injection.id;
+    body.appendChild(install);
+    var help = el("p", "help");
+    help.append("Peptide opens and asks before it installs anything. Nothing happened? ");
+    var get = el("a", "", "Get Peptide");
+    get.href = PEPTIDE + "/releases/latest";
+    help.append(get, ", or open it and choose Injections.");
+    body.appendChild(help);
 
     if ((injection.adds || []).length) {
       body.appendChild(el("h3", "", "What it adds"));
