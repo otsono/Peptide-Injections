@@ -13,6 +13,10 @@
     "ssf2"
    ],
    "changes_match": false,
+   "adds": [
+    "command: hitcount",
+    "panel in Peptide"
+   ],
    "files": [
     {
      "path": "injection.jsonc",
@@ -36,6 +40,9 @@
     "ssf2"
    ],
    "changes_match": false,
+   "adds": [
+    "pictures"
+   ],
    "files": [
     {
      "path": "injection.jsonc",
@@ -63,6 +70,10 @@
     "ssf2"
    ],
    "changes_match": false,
+   "adds": [
+    "panel in Peptide",
+    "code in Peptide"
+   ],
    "files": [
     {
      "path": "injection.jsonc",

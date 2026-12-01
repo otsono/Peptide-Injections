@@ -7,6 +7,8 @@ the game. it listens for what happens in a match the way a Fraymakers script doe
 boxes and its own pictures over the game, and can add commands, panels and its own code to
 Peptide itself.
 
+browse them at **https://otsono.github.io/Peptide-Injections/**, or in Peptide's own Injections menu.
+
 ## what is here
 
 | path | what |
@@ -14,6 +16,7 @@ Peptide itself.
 | `injections/<id>/` | one injection: `injection.jsonc`, the scripts it names, and any pictures it draws |
 | `index.json` | the list Peptide reads, written by `tools/build_index.py` on every merge |
 | `tools/build_index.py` | checks every injection and writes the index |
+| `index.html` | the page that lists them, read from `index.json` |
 
 ## adding one
 

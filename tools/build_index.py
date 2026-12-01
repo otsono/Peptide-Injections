@@ -63,6 +63,23 @@ def problems_with(folder_name, manifest, files):
     return found
 
 
+def what_it_adds(manifest):
+    """What an injection brings, in a few words each, for a list of injections to show."""
+    peptide = manifest.get("peptide") or {}
+    adds = []
+    for command in peptide.get("commands") or []:
+        adds.append(f"command: {command.get('name', '')}")
+    if peptide.get("panels"):
+        adds.append("panel in Peptide")
+    if peptide.get("script"):
+        adds.append("code in Peptide")
+    if manifest.get("images"):
+        adds.append("pictures")
+    if manifest.get("native"):
+        adds.append("native parts")
+    return adds
+
+
 def sha256_of(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -91,6 +108,7 @@ def build():
             "description": manifest.get("description", ""),
             "engines": manifest.get("engines", []),
             "changes_match": manifest.get("changes_match", False),
+            "adds": what_it_adds(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
         })
     return {"base": "injections", "injections": rows}, problems

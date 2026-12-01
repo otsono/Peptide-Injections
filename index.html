@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peptide Injections</title>
+<meta name="description" content="Injections for Peptide: small packages of script that run inside Fraymakers or SSF2.">
+<style>
+  :root{
+    --paper:#FAF8F3; --surface:#FFFFFF; --ink:#26241F; --muted:#6F6A5E;
+    --clay:#C06E52; --clay-ink:#FFFFFF; --clay-soft:#F3E3DB;
+    --border:#E4DFD3; --chip:#EFEBE1; --code-bg:#F1EEE6;
+    --warn-bg:#FBEBDD; --warn-ink:#8A4A1F;
+    --shadow:0 1px 2px rgba(40,30,20,.06), 0 4px 14px rgba(40,30,20,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#262624; --surface:#30302E; --ink:#F2F0E8; --muted:#9C978B;
+      --clay:#D17C5E; --clay-ink:#1F1E1C; --clay-soft:#3A2E28;
+      --border:#3C3B37; --chip:#3A3935; --code-bg:#1F1E1C;
+      --warn-bg:#3B2E22; --warn-ink:#F0B98A;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  a{color:var(--clay)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+  header{padding:44px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:38px;height:38px;border-radius:10px;background:var(--clay);color:var(--clay-ink);
+    display:grid;place-items:center;font-weight:700;font-size:20px}
+  h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
+  .lede{max-width:62ch;color:var(--muted);margin:14px 0 0;font-size:16px}
+  .how{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;
+    font-size:14px;display:flex;gap:10px;align-items:baseline}
+  .step b{color:var(--clay);font-variant-numeric:tabular-nums}
+
+  .tools{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--border)}
+  .tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input[type=search]{flex:1;min-width:200px;font:inherit;padding:10px 14px;border-radius:10px;
+    border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+  input[type=search]:focus{outline:2px solid var(--clay);outline-offset:1px}
+  select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .count{color:var(--muted);font-size:13px;margin:16px 0 10px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:40px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;
+    display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);cursor:pointer;text-align:left;
+    font:inherit;color:inherit;transition:border-color .12s, transform .12s}
+  .card:hover{border-color:var(--clay);transform:translateY(-1px)}
+  .card:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  .card h2{font-size:17px;margin:0;line-height:1.25}
+  .by{color:var(--muted);font-size:13px}
+  .about{margin:0;font-size:14px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+  .tag.game{background:var(--clay-soft);color:var(--clay)}
+  .tag.warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .ver{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+
+  .empty{padding:40px 0;color:var(--muted);text-align:center}
+
+  dialog{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--ink);
+    padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(20,18,14,.55)}
+  .sheet{padding:22px 22px 18px;overflow:auto;max-height:calc(100vh - 34px)}
+  .sheet h2{margin:0;font-size:22px;line-height:1.2}
+  .sheet h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:20px 0 8px}
+  .close{float:right;font:inherit;border:1px solid var(--border);background:transparent;color:var(--muted);
+    border-radius:8px;padding:4px 10px;cursor:pointer}
+  .cmd{display:flex;gap:8px;align-items:center;background:var(--code-bg);border-radius:10px;padding:10px 12px;
+    font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+  .cmd code{flex:1;white-space:nowrap}
+  .copy{font:inherit;font-family:inherit;font-size:12px;border:1px solid var(--border);background:var(--surface);
+    color:var(--ink);border-radius:7px;padding:4px 10px;cursor:pointer;flex:none}
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:4px 0}
+  ul.files{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  ul.files li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px}
+  ul.files li:last-child{border-bottom:none}
+  ul.files small{color:var(--muted);font:11px ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+  .note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+
+  footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:14px}
+  footer p{margin:6px 0;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark" aria-hidden="true">P</div><h1>Peptide Injections</h1></div>
+    <p class="lede">Small packages of script that run inside Fraymakers or SSF2 when
+      <a href="https://github.com/otsono/Peptide">Peptide</a> launches the game: training tools,
+      overlays, stream helpers. Everything here is open source and read by a person before it is listed.</p>
+    <div class="how" aria-label="How to use one">
+      <div class="step"><b>1</b> Open Peptide and choose <strong>Injections</strong></div>
+      <div class="step"><b>2</b> Press <strong>Install</strong> on the one you want</div>
+      <div class="step"><b>3</b> Tick it, then launch a game</div>
+    </div>
+  </header>
+</div>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="tools-row">
+      <input type="search" id="search" placeholder="Search injections" aria-label="Search injections">
+      <select id="game" aria-label="Game">
+        <option value="">Any game</option>
+        <option value="fraymakers">Fraymakers</option>
+        <option value="ssf2">SSF2</option>
+      </select>
+    </div>
+    <div class="chips" id="categories" role="group" aria-label="Category"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nothing matches that. Try another word or category.</p>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-name"><div class="sheet" id="sheet-body"></div></dialog>
+
+<footer><div class="wrap">
+  <p><strong>Make one.</strong> An injection is a folder with a manifest and a script. Copy one from
+    <a href="https://github.com/otsono/Peptide-Injections/tree/main/injections">the repository</a>,
+    run its checker, and open a pull request.</p>
+  <p>An injection marked <em>changes the match</em> alters what a match computes: online, both
+    players need it. Peptide checks every file it downloads against the checksum listed here.</p>
+</div></footer>
+
+<script>
+(function () {
+  var REPO = "https://github.com/otsono/Peptide-Injections";
+  var GAMES = { fraymakers: "Fraymakers", ssf2: "SSF2" };
+
+  var all = [];             // every injection the index lists
+  var category = "All";     // the chip that is pressed
+  var grid = document.getElementById("grid");
+  var search = document.getElementById("search");
+  var game = document.getElementById("game");
+  var sheet = document.getElementById("sheet");
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function matches(injection) {
+    var words = search.value.trim().toLowerCase();
+    var text = [injection.name, injection.id, injection.author, injection.category, injection.description]
+      .join(" ").toLowerCase();
+    if (words && text.indexOf(words) < 0) return false;
+    if (game.value && injection.engines.indexOf(game.value) < 0) return false;
+    return category === "All" || (injection.category || "Other") === category;
+  }
+
+  function tagsOf(injection) {
+    var tags = el("div", "tags");
+    injection.engines.forEach(function (engine) { tags.appendChild(el("span", "tag game", GAMES[engine] || engine)); });
+    tags.appendChild(el("span", "tag", injection.category || "Other"));
+    if (injection.changes_match) tags.appendChild(el("span", "tag warn", "changes the match"));
+    return tags;
+  }
+
+  function card(injection) {
+    var button = el("button", "card");
+    var top = el("div", "top");
+    top.appendChild(el("h2", "", injection.name));
+    top.appendChild(el("span", "ver", injection.version));
+    button.appendChild(top);
+    button.appendChild(el("div", "by", "by " + (injection.author || "nobody named")));
+    button.appendChild(el("p", "about", injection.description));
+    button.appendChild(tagsOf(injection));
+    button.addEventListener("click", function () { open(injection); });
+    return button;
+  }
+
+  function drawCategories() {
+    var seen = ["All"];
+    all.forEach(function (injection) {
+      var name = injection.category || "Other";
+      if (seen.indexOf(name) < 0) seen.push(name);
+    });
+    var box = document.getElementById("categories");
+    box.textContent = "";
+    seen.forEach(function (name) {
+      var chip = el("button", "chip", name);
+      chip.setAttribute("aria-pressed", String(name === category));
+      chip.addEventListener("click", function () { category = name; draw(); });
+      box.appendChild(chip);
+    });
+  }
+
+  function draw() {
+    drawCategories();
+    var shown = all.filter(matches);
+    grid.textContent = "";
+    shown.forEach(function (injection) { grid.appendChild(card(injection)); });
+    document.getElementById("empty").hidden = shown.length > 0;
+    document.getElementById("count").textContent =
+      shown.length + (shown.length === 1 ? " injection" : " injections") +
+      (shown.length === all.length ? "" : " of " + all.length);
+  }
+
+  function command(text) {
+    var row = el("div", "cmd");
+    row.appendChild(el("code", "", text));
+    var copy = el("button", "copy", "Copy");
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+      });
+    });
+    row.appendChild(copy);
+    return row;
+  }
+
+  function open(injection) {
+    var body = document.getElementById("sheet-body");
+    body.textContent = "";
+    var close = el("button", "close", "Close");
+    close.addEventListener("click", function () { sheet.close(); });
+    body.appendChild(close);
+    var name = el("h2", "", injection.name);
+    name.id = "sheet-name";
+    body.appendChild(name);
+    body.appendChild(el("div", "by", "version " + injection.version + " by " + (injection.author || "nobody named")));
+    body.appendChild(el("p", "", injection.description));
+    body.appendChild(tagsOf(injection));
+    if (injection.changes_match) {
+      body.appendChild(el("div", "note", "This one changes what a match computes. Online, both players need it or the match falls out of step."));
+    }
+
+    body.appendChild(el("h3", "", "Install"));
+    var steps = el("ol", "steps");
+    ["Open Peptide and choose Injections.", "Find “" + injection.name + "” and press Install.", "Tick it and launch a game."]
+      .forEach(function (text) { steps.appendChild(el("li", "", text)); });
+    body.appendChild(steps);
+    body.appendChild(el("h3", "", "Or from a terminal"));
+    body.appendChild(command("peptide injection get " + injection.id));
+
+    if ((injection.adds || []).length) {
+      body.appendChild(el("h3", "", "What it adds"));
+      var adds = el("div", "tags");
+      injection.adds.forEach(function (text) { adds.appendChild(el("span", "tag", text)); });
+      body.appendChild(adds);
+    }
+
+    body.appendChild(el("h3", "", "Files"));
+    var files = el("ul", "files");
+    injection.files.forEach(function (file) {
+      var row = el("li");
+      var link = el("a", "", file.path);
+      link.href = REPO + "/blob/main/injections/" + injection.id + "/" + file.path;
+      row.appendChild(link);
+      row.appendChild(el("small", "", file.sha256.slice(0, 16)));
+      files.appendChild(row);
+    });
+    body.appendChild(files);
+    sheet.showModal();
+  }
+
+  sheet.addEventListener("click", function (event) { if (event.target === sheet) sheet.close(); });
+  search.addEventListener("input", draw);
+  game.addEventListener("change", draw);
+
+  fetch("index.json", { cache: "no-store" })
+    .then(function (answer) { return answer.json(); })
+    .then(function (index) {
+      all = (index.injections || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+      draw();
+    })
+    .catch(function () {
+      document.getElementById("count").textContent = "The list could not be read. It is also on GitHub.";
+    });
+})();
+</script>
+</body>
+</html>
