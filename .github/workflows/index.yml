@@ -1,0 +1,29 @@
+# every pull request has its injections checked; a merge to main rewrites index.json, the
+# list Peptide reads
+name: index
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check the injections
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 tools/build_index.py
+          git diff --stat
+      - name: write the index
+        if: github.event_name == 'push'
+        run: |
+          python3 tools/build_index.py
+          if ! git diff --quiet index.json; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "index.json" index.json
+            git push
+          fi

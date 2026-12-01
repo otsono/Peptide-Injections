@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Check every injection in injections/ and write index.json, the list Peptide reads.
+
+    tools/build_index.py           write index.json
+    tools/build_index.py --check   only check; exit 1 if anything is wrong or the index is stale
+
+An injection is a folder named after its id, holding an injection.jsonc and the scripts it
+names. The index repeats what each manifest says and gives a checksum for every file, so
+Peptide can refuse a download that is not the file reviewed here.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FOLDER = os.path.join(ROOT, "injections")
+INDEX = os.path.join(ROOT, "index.json")
+ENGINES = {"fraymakers", "ssf2"}
+ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+# ids Peptide keeps for the injections it ships with
+RESERVED = {"better-rollback", "unlocked-fps", "more-hscript-errors"}
+
+
+def read_jsonc(path):
+    """A json file whose comment lines start with //."""
+    with open(path, encoding="utf8") as f:
+        lines = [line for line in f if not line.lstrip().startswith("//")]
+    return json.loads("".join(lines))
+
+
+def problems_with(folder_name, manifest, files):
+    found = []
+    if manifest.get("id") != folder_name:
+        found.append(f"id is {manifest.get('id')!r} but the folder is {folder_name!r}")
+    if not ID.match(folder_name):
+        found.append("the id may only hold letters, digits, - and _")
+    if folder_name in RESERVED:
+        found.append("that id belongs to an injection built into Peptide")
+    for field in ("name", "version", "author", "category", "description"):
+        if not str(manifest.get(field, "")).strip():
+            found.append(f"{field} is missing")
+    engines = manifest.get("engines") or []
+    if not engines or not set(engines) <= ENGINES:
+        found.append(f"engines must name some of {sorted(ENGINES)}")
+    if not isinstance(manifest.get("changes_match"), bool):
+        found.append("changes_match must be true or false")
+    for script in manifest.get("scripts") or []:
+        if script not in files:
+            found.append(f"script {script} is not in the folder")
+    for name in files:
+        if "/" in name or name.startswith("."):
+            found.append(f"{name}: files sit directly in the injection's folder")
+    return found
+
+
+def sha256_of(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def build():
+    rows, problems = [], []
+    for folder_name in sorted(os.listdir(FOLDER)):
+        folder = os.path.join(FOLDER, folder_name)
+        if not os.path.isdir(folder):
+            continue
+        files = sorted(n for n in os.listdir(folder) if os.path.isfile(os.path.join(folder, n)))
+        try:
+            manifest = read_jsonc(os.path.join(folder, "injection.jsonc"))
+        except (OSError, ValueError) as error:
+            problems.append(f"{folder_name}: injection.jsonc does not read ({error})")
+            continue
+        for problem in problems_with(folder_name, manifest, files):
+            problems.append(f"{folder_name}: {problem}")
+        rows.append({
+            "id": folder_name,
+            "name": manifest.get("name", ""),
+            "version": manifest.get("version", ""),
+            "author": manifest.get("author", ""),
+            "category": manifest.get("category", ""),
+            "description": manifest.get("description", ""),
+            "engines": manifest.get("engines", []),
+            "changes_match": manifest.get("changes_match", False),
+            "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
+        })
+    return {"base": "injections", "injections": rows}, problems
+
+
+def main():
+    index, problems = build()
+    for problem in problems:
+        print(problem)
+    text = json.dumps(index, indent=1) + "\n"
+    if "--check" in sys.argv:
+        current = open(INDEX, encoding="utf8").read() if os.path.exists(INDEX) else ""
+        if current != text:
+            print("index.json is out of date: run tools/build_index.py")
+            return 1
+        return 1 if problems else 0
+    if problems:
+        return 1
+    with open(INDEX, "w", encoding="utf8") as f:
+        f.write(text)
+    print(f"index.json: {len(index['injections'])} injection(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

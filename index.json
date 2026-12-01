@@ -1,0 +1,28 @@
+{
+ "base": "injections",
+ "injections": [
+  {
+   "id": "hit-counter",
+   "name": "Hit counter",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Training",
+   "description": "counts the hits each fighter takes",
+   "engines": [
+    "fraymakers",
+    "ssf2"
+   ],
+   "changes_match": false,
+   "files": [
+    {
+     "path": "injection.jsonc",
+     "sha256": "c4726ef0805cfdf750db74a8156f9ac6b7d17fdb7e11157247bb967a340ad872"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "3e66c4e42e1f32b827322bc1365c4ed1a59d3e185ddbdd90fa02b95471d278f9"
+    }
+   ]
+  }
+ ]
+}
