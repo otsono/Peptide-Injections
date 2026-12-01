@@ -22,6 +22,9 @@ in somebody's game. expect questions; they are not a no.
   `if`, a comment where the reason is not obvious. somebody else will read it before trusting it.
 - **honest about the match.** if it changes what a match computes (moves a fighter, changes
   damage), its manifest says `"changes_match": true`. online, both players need it.
+- **says which Peptide it needs.** if it uses something that came after Peptide's first
+  version with injections, its manifest says `"needs_peptide": "<version>"`, so an older
+  Peptide tells its user to update instead of failing in the game.
 - **nothing loaded during a match.** pictures are listed under `"images"` and loaded before
   the match starts.
 - **its own work.** only what you wrote or have the right to share.

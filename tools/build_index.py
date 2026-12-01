@@ -21,6 +21,7 @@ ENGINES = {"fraymakers", "ssf2"}
 # the kinds of file an injection is made of: its manifest, its scripts, its pictures, notes
 KINDS = {".jsonc", ".hsx", ".png", ".md"}
 ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+VERSION = re.compile(r"^\d+(\.\d+){1,2}$")
 # ids Peptide keeps for the injections it ships with
 RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"}
 
@@ -48,6 +49,9 @@ def problems_with(folder_name, manifest, files):
         found.append(f"engines must name some of {sorted(ENGINES)}")
     if not isinstance(manifest.get("changes_match"), bool):
         found.append("changes_match must be true or false")
+    needs = manifest.get("needs_peptide", "")
+    if needs and not VERSION.match(str(needs)):
+        found.append(f"needs_peptide is {needs!r}: it is a Peptide version, like 0.10.0")
     for script in manifest.get("scripts") or []:
         if script not in files:
             found.append(f"script {script} is not in the folder")
@@ -110,6 +114,7 @@ def build():
             "description": manifest.get("description", ""),
             "engines": manifest.get("engines", []),
             "changes_match": manifest.get("changes_match", False),
+            "needs_peptide": manifest.get("needs_peptide", ""),
             "adds": what_it_adds(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
         })

@@ -179,6 +179,7 @@
     injection.engines.forEach(function (engine) { tags.appendChild(el("span", "tag game", GAMES[engine] || engine)); });
     tags.appendChild(el("span", "tag", injection.category || "Other"));
     if (injection.changes_match) tags.appendChild(el("span", "tag warn", "changes the match"));
+    if (injection.needs_peptide) tags.appendChild(el("span", "tag", "needs Peptide " + injection.needs_peptide + "+"));
     return tags;
   }
 

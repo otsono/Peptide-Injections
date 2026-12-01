@@ -39,6 +39,7 @@ subset of Haxe), and the same script runs on Fraymakers and on SSF2.
 | `version` | three numbers, like `1.2.0`. Peptide offers an update when the listed one is newer |
 | `engines` | the games it runs on: `"fraymakers"`, `"ssf2"` or both |
 | `changes_match` | `true` if it changes what a match computes. online, both players need it |
+| `needs_peptide` | the oldest Peptide it runs on, like `"0.10.0"`, if it uses something newer than its first version. an older Peptide says so instead of installing it. leave it out if unsure |
 | `scripts` | the files that run in the game, in order |
 | `images` | PNG files of the folder that the scripts draw (see [pictures](#pictures)) |
 | `peptide.script` | a file that runs in Peptide itself, not the game (see [Peptide's side](#peptides-side)) |
