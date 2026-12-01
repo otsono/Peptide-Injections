@@ -18,6 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = os.path.join(ROOT, "injections")
 INDEX = os.path.join(ROOT, "index.json")
 ENGINES = {"fraymakers", "ssf2"}
+# the kinds of file an injection is made of: its manifest, its scripts, its pictures, notes
+KINDS = {".jsonc", ".hsx", ".png", ".md"}
 ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 # ids Peptide keeps for the injections it ships with
 RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"}
@@ -60,6 +62,8 @@ def problems_with(folder_name, manifest, files):
     for name in files:
         if "/" in name or name.startswith("."):
             found.append(f"{name}: files sit directly in the injection's folder")
+        if os.path.splitext(name)[1].lower() not in KINDS:
+            found.append(f"{name}: an injection holds {', '.join(sorted(KINDS))} files only, never a game's own files")
     return found
 
 

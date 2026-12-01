@@ -18,13 +18,14 @@ browse them at **https://otsono.github.io/Peptide-Injections/**, or in Peptide's
 | `tools/build_index.py` | checks every injection and writes the index |
 | `index.html` | the page that lists them, read from `index.json` |
 
-## adding one
+## contributing
 
-1. make a folder `injections/<id>/` with an `injection.jsonc` (copy `hit-counter`'s) and your
-   scripts. `name-tags` shows drawing and pictures, `obs-scoreboard` shows code on Peptide's side. the id is letters, digits, `-` and `_`.
-2. run `python3 tools/build_index.py`. it says what is wrong, if anything.
-3. open a pull request. it is read by a person before it is merged: an injection is code that
-   runs in somebody's game.
+pull requests are welcome from anyone: a new injection, a fix to one, or a fix to the page.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the steps and what a reviewer looks for.
+
+one rule is not negotiable: **nothing in this repository documents how Fraymakers, FrayTools or
+SSF2 work inside.** an injection may name a class of the game it needs in order to run, and
+that is all. the full rule is in CONTRIBUTING.md.
 
 an injection that changes what a match computes (moves a fighter, changes damage) must say
 `"changes_match": true`. online, both players need it or the match falls out of step.
