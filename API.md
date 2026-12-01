@@ -98,6 +98,8 @@ an event has a `type` and a `data`:
 | `HIT_RECEIVED` | a hit lands | `self` (the fighter hit), `hitboxStats`, `foe` (who hit them; `null` on Fraymakers) | both |
 | `KNOCK_OUT` | a fighter loses a stock | `self` | both |
 | `INPUT_UPDATED` | a fighter's controls are read | `self` | Fraymakers |
+| `FRAME_START` | a drawn frame begins, before the game runs | `elapsed` (seconds since the frame before) | Fraymakers |
+| `FRAME_END` | the game has run and the frame is about to be shown | `elapsed` | Fraymakers |
 
 these are Peptide's own listeners, not the match's. one that only reads changes nothing the
 match computes, so it is safe online. a listener that throws is reported and does not stop the game.
@@ -121,6 +123,22 @@ these calls work on a fighter on both games:
 
 on Fraymakers a fighter also answers the rest of the public Fraymakers scripting API. on SSF2
 only the names above are sure to be there. setting anything changes the match: say so in the manifest.
+
+## the game's loop
+
+a game draws frames and runs ticks. these say how that is going, and let a script change the
+pace. Fraymakers only for now.
+
+| call | what it does |
+|---|---|
+| `Peptide.getFrameRate()`, `Peptide.setFrameRate(rate)` | how many frames a second the game is asked to draw |
+| `Peptide.getFrameCount()` | frames drawn since the game started |
+| `Peptide.getTickCount()` | ticks the match has run, or `null` with no match |
+| `Peptide.sinceTick()` | how far the clock is from the latest tick toward the next, 0 to 1 |
+| `Peptide.getCameraView()` | what the camera moves: it has `x`, `y`, `scaleX` and `scaleY`. `null` with no match |
+
+moving the camera's view, or anything else on screen, between ticks is drawing, not playing:
+put it back at `FRAME_START`, before the game reads it again.
 
 ## drawing
 

@@ -2,6 +2,31 @@
  "base": "injections",
  "injections": [
   {
+   "id": "fps-meter",
+   "name": "FPS meter",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Display",
+   "description": "says how many frames the game drew for the ticks it ran",
+   "engines": [
+    "fraymakers"
+   ],
+   "changes_match": false,
+   "adds": [
+    "command: fps"
+   ],
+   "files": [
+    {
+     "path": "injection.jsonc",
+     "sha256": "0b20371c8769fd9f36b1f4e528edff36d9fffaafadd2e1020ee717f334adbb8b"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "153277f4689126eccd25e475cdb040b3c993575c962bc88917a3301ad73eb8ab"
+    }
+   ]
+  },
+  {
    "id": "hit-counter",
    "name": "Hit counter",
    "version": "0.1.0",
@@ -86,6 +111,29 @@
     {
      "path": "peptide.hsx",
      "sha256": "5a649ba885eb7450c46910374bc5c563399269dfb6e8eae2fc199f22331bfdc8"
+    }
+   ]
+  },
+  {
+   "id": "unlocked-fps-script",
+   "name": "Unlocked FPS (script)",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Display",
+   "description": "draws movement on every screen refresh, not only on each tick",
+   "engines": [
+    "fraymakers"
+   ],
+   "changes_match": false,
+   "adds": [],
+   "files": [
+    {
+     "path": "injection.jsonc",
+     "sha256": "0fe96856e170674d9e5734e8d90ca5421178bb78278324b51b332b4416ff9036"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "9d6f7502c9fa0b255e9795316df4de2c9553586aecd2b9f7bccbf28e2b8e046a"
     }
    ]
   }

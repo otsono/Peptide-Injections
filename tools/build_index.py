@@ -79,8 +79,6 @@ def what_it_adds(manifest):
         adds.append("code in Peptide")
     if manifest.get("images"):
         adds.append("pictures")
-    if manifest.get("native"):
-        adds.append("native parts")
     return adds
 
 
