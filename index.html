@@ -33,6 +33,7 @@
   .brand{display:flex;align-items:center;gap:12px}
   .mark{width:38px;height:38px;border-radius:10px;background:var(--clay);color:var(--clay-ink);
     display:grid;place-items:center;font-weight:700;font-size:20px}
+  .top-links{margin-left:auto;display:flex;gap:16px;font-size:14px}
   h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
   .lede{max-width:62ch;color:var(--muted);margin:14px 0 0;font-size:16px}
   .how{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -98,7 +99,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="mark" aria-hidden="true">P</div><h1>Peptide Injections</h1></div>
+    <div class="brand"><div class="mark" aria-hidden="true">P</div><h1>Peptide Injections</h1>
+      <nav class="top-links"><a href="api.html">API</a>
+        <a href="https://github.com/otsono/Peptide-Injections/blob/main/CONTRIBUTING.md">Contribute</a></nav></div>
     <p class="lede">Small packages of script that run inside Fraymakers or SSF2 when
       <a href="https://github.com/otsono/Peptide">Peptide</a> launches the game: training tools,
       overlays, stream helpers. Everything here is open source and read by a person before it is listed.</p>
@@ -133,7 +136,8 @@
 <dialog id="sheet" aria-labelledby="sheet-name"><div class="sheet" id="sheet-body"></div></dialog>
 
 <footer><div class="wrap">
-  <p><strong>Make one.</strong> An injection is a folder with a manifest and a script. Copy one from
+  <p><strong>Make one.</strong> An injection is a folder with a manifest and a script. The
+    <a href="api.html">API notes</a> list everything one can use. Copy one from
     <a href="https://github.com/otsono/Peptide-Injections/tree/main/injections">the repository</a>,
     run its checker, and open a pull request. Anyone is welcome to; the
     <a href="https://github.com/otsono/Peptide-Injections/blob/main/CONTRIBUTING.md">contributing notes</a>
