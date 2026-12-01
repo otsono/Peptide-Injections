@@ -24,6 +24,7 @@ subset of Haxe), and the same script runs on Fraymakers and on SSF2.
   "changes_match": false,
   "scripts": ["main.hsx"],
   "images": ["marker.png"],
+  "sounds": ["blip.wav"],
   "peptide": {
     "script": "peptide.hsx",
     "commands": [ { "name": "hitcount", "help": "the hits each fighter has taken", "run": "hitCounter()" } ],
@@ -42,6 +43,7 @@ subset of Haxe), and the same script runs on Fraymakers and on SSF2.
 | `needs_peptide` | the oldest Peptide it runs on, like `"0.10.0"`, if it uses something newer than its first version. an older Peptide says so instead of installing it. leave it out if unsure |
 | `scripts` | the files that run in the game, in order |
 | `images` | PNG files of the folder that the scripts draw (see [pictures](#pictures)) |
+| `sounds` | sound files of the folder that the scripts play (see [sounds](#sounds)) |
 | `peptide.script` | a file that runs in Peptide itself, not the game (see [Peptide's side](#peptides-side)) |
 | `peptide.commands` | words added to Peptide's debugger: a `name`, a line of `help`, and the script it runs. typing one runs `run` in the game. `$1`, `$2`... are the words typed after it, `$*` all of them. Peptide's own words win |
 | `peptide.panels` | boxes in the Peptide app. each has a `title`, and shows the latest text sent on its `listen` channel |
@@ -94,7 +96,7 @@ an event has a `type` and a `data`:
 | `TICK_START` | each tick, before the match advances | `match` | both |
 | `TICK_END` | each tick, after | `match` | Fraymakers |
 | `MATCH_STARTED` | a match begins | `match` | both |
-| `MATCH_ENDED` | a match ends (not yet seen to fire in testing) | `match` | both |
+| `MATCH_ENDED` | a match ends. a match Peptide starts straight into on Fraymakers is a training match, which never ends | `match` | both |
 | `STATE_CHANGE` | an object changes state | `self`, `toState`, `animation` | both |
 | `HIT_RECEIVED` | a hit lands | `self` (the fighter hit), `hitboxStats`, `foe` (who hit them; `null` on Fraymakers) | both |
 | `KNOCK_OUT` | a fighter loses a stock | `self` | both |
@@ -170,6 +172,19 @@ list PNG files of the folder under `"images"` in the manifest and draw one by it
 the game reads each file once, as the injection loads and before a match starts, so drawing
 one mid-match costs nothing and a script cannot load a file during a match. transparency is
 kept. there is no scaling or rotating yet: a picture is drawn at its own size.
+
+## sounds
+
+```haxe
+Peptide.playSound("blip.wav", 0.6);
+```
+
+list sound files of the folder under `"sounds"` in the manifest (`.wav`, `.ogg` or `.mp3`) and
+play one by its file name with `Peptide.playSound(name, volume)`. volume is 0 to 1 and may be
+left out. like a picture, a sound is read once as the injection loads and before a match
+starts, so playing one mid-match costs nothing and a script cannot load one during a match.
+Peptide converts a file to the kind each game plays, so one file does for both. a sound is not
+part of the match.
 
 ## telling Peptide
 

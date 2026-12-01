@@ -25,8 +25,8 @@ in somebody's game. expect questions; they are not a no.
 - **says which Peptide it needs.** if it uses something that came after Peptide's first
   version with injections, its manifest says `"needs_peptide": "<version>"`, so an older
   Peptide tells its user to update instead of failing in the game.
-- **nothing loaded during a match.** pictures are listed under `"images"` and loaded before
-  the match starts.
+- **nothing loaded during a match.** pictures are listed under `"images"` and sounds under
+  `"sounds"`, and both are loaded before the match starts.
 - **its own work.** only what you wrote or have the right to share.
 
 ## the rule about the games' internals

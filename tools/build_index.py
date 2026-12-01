@@ -18,8 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = os.path.join(ROOT, "injections")
 INDEX = os.path.join(ROOT, "index.json")
 ENGINES = {"fraymakers", "ssf2"}
-# the kinds of file an injection is made of: its manifest, its scripts, its pictures, notes
-KINDS = {".jsonc", ".hsx", ".png", ".md"}
+# the kinds of file an injection is made of: its manifest, its scripts, its pictures, its
+# sounds, notes
+SOUNDS = {".wav", ".ogg", ".mp3"}
+KINDS = {".jsonc", ".hsx", ".png", ".md"} | SOUNDS
 ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 # what a pull request is told when it reaches into a game's own classes
 NOT_HERE = ("not accepted in this repository. open an issue on Peptide "
@@ -64,6 +66,11 @@ def problems_with(folder_name, manifest, files):
             found.append(f"image {image} is not in the folder")
         if not image.lower().endswith(".png"):
             found.append(f"image {image} is not a PNG")
+    for sound in manifest.get("sounds") or []:
+        if sound not in files:
+            found.append(f"sound {sound} is not in the folder")
+        if os.path.splitext(sound)[1].lower() not in SOUNDS:
+            found.append(f"sound {sound} is not one of {', '.join(sorted(SOUNDS))}")
     side_script = (manifest.get("peptide") or {}).get("script")
     if side_script and side_script not in files:
         found.append(f"peptide script {side_script} is not in the folder")
@@ -108,6 +115,8 @@ def what_it_adds(manifest):
         adds.append("code in Peptide")
     if manifest.get("images"):
         adds.append("pictures")
+    if manifest.get("sounds"):
+        adds.append("sounds")
     return adds
 
 

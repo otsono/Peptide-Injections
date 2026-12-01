@@ -56,6 +56,37 @@
    ]
   },
   {
+   "id": "hit-sound",
+   "name": "Hit sound",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Training",
+   "description": "plays a blip each time a hit lands",
+   "engines": [
+    "fraymakers",
+    "ssf2"
+   ],
+   "changes_match": false,
+   "needs_peptide": "0.10.0",
+   "adds": [
+    "sounds"
+   ],
+   "files": [
+    {
+     "path": "blip.wav",
+     "sha256": "b89493b07874d937b101d44d4386f05da8f2a9de3b1a33104a1cbff08c4ef0df"
+    },
+    {
+     "path": "injection.jsonc",
+     "sha256": "13fe709a46ef941d3b1c79e2a205b8ab1422340dfa8a3b8c69625b4efbe5a68d"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "3b3cf513bb9a21b831a9e5314136627d08698c365087f537c118293fbd64dfb6"
+    }
+   ]
+  },
+  {
    "id": "name-tags",
    "name": "Name tags",
    "version": "0.1.0",
