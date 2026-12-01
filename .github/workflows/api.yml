@@ -1,0 +1,36 @@
+# API.md is Peptide's own file (injections/API.md in the Peptide repository). this copies it
+# from Peptide's latest release, so the notes here describe the Peptide people can download,
+# never one that is not out yet. it runs once a day, and Peptide's release asks for it too.
+name: api notes
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: take the latest release's notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$(gh api repos/otsono/Peptide/releases/latest --jq .tag_name)"
+          echo "Peptide's latest release is $tag"
+          # a release from before the notes existed has no such file: keep what is here
+          if curl -fsSL "https://raw.githubusercontent.com/otsono/Peptide/$tag/injections/API.md" -o API.latest; then
+            mv API.latest API.md
+          else
+            echo "$tag has no injections/API.md: nothing to copy"
+            rm -f API.latest
+          fi
+      - name: keep it
+        run: |
+          if ! git diff --quiet API.md; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "API.md from Peptide's latest release" API.md
+            git push
+          fi

@@ -1,4 +1,8 @@
+<!-- this file lives in the Peptide repository (injections/API.md) and is copied to the injections
+     repository at each release. change it there. -->
 # the Peptide injection API
+
+as of the next Peptide release.
 
 everything an injection can use. an injection is a folder with a manifest (`injection.jsonc`)
 and one or more scripts. the scripts are written in the script language Fraymakers mods use (a
@@ -38,8 +42,8 @@ subset of Haxe), and the same script runs on Fraymakers and on SSF2.
 | `scripts` | the files that run in the game, in order |
 | `images` | PNG files of the folder that the scripts draw (see [pictures](#pictures)) |
 | `peptide.script` | a file that runs in Peptide itself, not the game (see [Peptide's side](#peptides-side)) |
-| `peptide.commands` | words added to Peptide's debugger. typing one runs `run` in the game. `$1`, `$2`... are the words typed after it, `$*` all of them. Peptide's own words win |
-| `peptide.panels` | boxes in the Peptide app. each shows the latest text sent on its `listen` channel |
+| `peptide.commands` | words added to Peptide's debugger: a `name`, a line of `help`, and the script it runs. typing one runs `run` in the game. `$1`, `$2`... are the words typed after it, `$*` all of them. Peptide's own words win |
+| `peptide.panels` | boxes in the Peptide app. each has a `title`, and shows the latest text sent on its `listen` channel |
 
 ## how a script runs
 

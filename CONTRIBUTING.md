@@ -59,3 +59,7 @@ one that cannot work without explaining it will not be merged.
 
 `index.html` is the page at https://otsono.github.io/Peptide-Injections/ and `tools/` is the
 checker. pull requests for either are as welcome as injections.
+
+`API.md` is the exception: it is Peptide's own file, copied here from each Peptide release, so
+a change made here is overwritten. fix it in the Peptide repository
+(`injections/API.md`) and it arrives with the next release.

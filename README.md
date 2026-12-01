@@ -17,7 +17,7 @@ browse them at **https://otsono.github.io/Peptide-Injections/**, or in Peptide's
 | `index.json` | the list Peptide reads, written by `tools/build_index.py` on every merge |
 | `tools/build_index.py` | checks every injection and writes the index |
 | `index.html` | the page that lists them, read from `index.json` |
-| `API.md`, `api.html` | what an injection can use, and the page that shows it |
+| `API.md`, `api.html` | what an injection can use, and the page that shows it. `API.md` is copied from each Peptide release: change it in the Peptide repository |
 
 ## writing one
 
