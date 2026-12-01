@@ -9,7 +9,8 @@
    "category": "Display",
    "description": "says how many frames the game drew for the ticks it ran",
    "engines": [
-    "fraymakers"
+    "fraymakers",
+    "ssf2"
    ],
    "changes_match": false,
    "needs_peptide": "0.10.0",
@@ -19,7 +20,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "dee4352cb675edaeb6d76fb7c262ee6bd7dd701d4bea0e9e54c18ece6a662aff"
+     "sha256": "219f4062e2c9ab6cd10fb55d63dcbb3a1a508f38a5e4ff42c80282e45bb6c215"
     },
     {
      "path": "main.hsx",
@@ -109,7 +110,7 @@
     },
     {
      "path": "main.hsx",
-     "sha256": "22c86ee4c5748bf38cb299d5ed38c40536e09bbc8522b63aece25daa3a39dc76"
+     "sha256": "f0c62fc33385a19582e16163ad781f6a2e36c7a148cf63adee727e02d43436d0"
     },
     {
      "path": "marker.png",
