@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "author": "otsono",
   "category": "Training",
-  "description": "counts the hits each fighter takes",
+  "description": "Counts the hits each fighter takes.",
   "needs_peptide": "0.10.0",
   "engines": ["fraymakers", "ssf2"],
   "changes_match": false,

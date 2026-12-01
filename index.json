@@ -7,7 +7,7 @@
    "version": "0.1.0",
    "author": "otsono",
    "category": "Display",
-   "description": "says how many frames the game drew for the ticks it ran",
+   "description": "Measures the frames the game actually draws against the ticks it runs.",
    "engines": [
     "fraymakers",
     "ssf2"
@@ -20,7 +20,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "c26541485483dbe3bbd79d08b70f63f3b5e296bb21f4ba45a6a2ccdb4587fad0"
+     "sha256": "477fdb12c1602715f8fd6c41dffc593c60e0862e077361b2d47690f89caa7b9e"
     },
     {
      "path": "main.hsx",
@@ -34,7 +34,7 @@
    "version": "0.1.0",
    "author": "otsono",
    "category": "Training",
-   "description": "counts the hits each fighter takes",
+   "description": "Counts the hits each fighter takes.",
    "engines": [
     "fraymakers",
     "ssf2"
@@ -48,7 +48,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "d5178172cbb7ca6af19198426640f7e7f56c00e1866a17b4c0f2c79ba4c04f5f"
+     "sha256": "a6e6a48bcbff7521c903e6c8dbca711d160c50344a72aacf4ae1d88b89aaad30"
     },
     {
      "path": "main.hsx",
@@ -62,7 +62,7 @@
    "version": "0.1.0",
    "author": "otsono",
    "category": "Training",
-   "description": "plays a blip each time a hit lands",
+   "description": "Plays a blip when a hit lands.",
    "engines": [
     "fraymakers",
     "ssf2"
@@ -79,7 +79,7 @@
     },
     {
      "path": "injection.jsonc",
-     "sha256": "b6cf6d64be6027872a2a29798f14d1efd33cdef7007d0e83d7c14460e5457e43"
+     "sha256": "e8da5503abaeea336ebe238236246175aed510e646ee7a3fe5028521b6c597d5"
     },
     {
      "path": "main.hsx",
@@ -93,7 +93,7 @@
    "version": "0.1.0",
    "author": "otsono",
    "category": "Display",
-   "description": "a name tag over each fighter's head",
+   "description": "Shows a name tag over each fighter.",
    "engines": [
     "fraymakers",
     "ssf2"
@@ -106,7 +106,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "2a210e092d24ee63eddbc2f52f2fd308f8d7ca30e5582bc3e87f640c88a2770f"
+     "sha256": "13060f9886c973c073165afcfc30596b0fb1318dbdae1f85839ec17ae03b4d4c"
     },
     {
      "path": "main.hsx",
@@ -124,7 +124,7 @@
    "version": "0.1.0",
    "author": "otsono",
    "category": "Streaming",
-   "description": "sends the stocks each fighter has lost to a text source in OBS",
+   "description": "Sends each fighter's stocks lost to a text source in OBS.",
    "engines": [
     "fraymakers",
     "ssf2"
@@ -138,7 +138,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "062ba79a5a704e1458c90f7268303569ffd5a4f2fb20aa5c59471626c2e01c25"
+     "sha256": "8a47aa3d32b7fde596a1f86a29daf6dc2d84ac73d54a89a187989ee822f3ae34"
     },
     {
      "path": "main.hsx",
