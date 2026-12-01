@@ -31,8 +31,10 @@ pull requests are welcome from anyone: a new injection, a fix to one, or a fix t
 [CONTRIBUTING.md](CONTRIBUTING.md) has the steps and what a reviewer looks for.
 
 one rule is not negotiable: **nothing in this repository documents how Fraymakers, FrayTools or
-SSF2 work inside.** an injection may name a class of the game it needs in order to run, and
-that is all. the full rule is in CONTRIBUTING.md.
+SSF2 work inside**, and an injection here does not override or import a game's own classes. if
+yours needs something Peptide's events and helpers do not give it,
+[open an issue on Peptide](https://github.com/otsono/Peptide/issues) and it can be given a name
+of Peptide's own. the full rule is in CONTRIBUTING.md.
 
 an injection that changes what a match computes (moves a fighter, changes damage) must say
 `"changes_match": true`. online, both players need it or the match falls out of step.

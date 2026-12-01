@@ -2,7 +2,7 @@
      repository at each release. change it there. -->
 # the Peptide injection API
 
-as of the next Peptide release.
+as of Peptide 0.10.0.
 
 everything an injection can use. an injection is a folder with a manifest (`injection.jsonc`)
 and one or more scripts. the scripts are written in the script language Fraymakers mods use (a
@@ -247,10 +247,10 @@ class Mine extends some.game.Thing {
 `import some.game.Thing;` at the top of a script gives it one of the game's classes under its
 short name.
 
-both name the game's own classes, so both fall under
-[the rule about the games' internals](CONTRIBUTING.md#the-rule-about-the-games-internals):
-name what the script needs and no more, explain nothing about how the game works inside, and
-prefer an event wherever one will do.
+both name the game's own classes, so **an injection that uses either cannot be listed in the
+injections repository**. you can make one for yourself. to share it, open an issue on Peptide
+saying what you need to hear about or reach, so it can be given an event or a helper with a
+name of Peptide's own. see [the rule about the games' internals](CONTRIBUTING.md#the-rule-about-the-games-internals).
 
 ## trying one
 

@@ -21,9 +21,13 @@ ENGINES = {"fraymakers", "ssf2"}
 # the kinds of file an injection is made of: its manifest, its scripts, its pictures, notes
 KINDS = {".jsonc", ".hsx", ".png", ".md"}
 ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+# what a pull request is told when it reaches into a game's own classes
+NOT_HERE = ("not accepted in this repository. open an issue on Peptide "
+            "(https://github.com/otsono/Peptide/issues) saying what you need, and it can be "
+            "given a name of Peptide's own (an event or a helper) that your script uses instead")
 VERSION = re.compile(r"^\d+(\.\d+){1,2}$")
 # ids Peptide keeps for the injections it ships with
-RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"}
+RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors", "offline-only"}
 
 
 def read_jsonc(path):
@@ -63,12 +67,33 @@ def problems_with(folder_name, manifest, files):
     side_script = (manifest.get("peptide") or {}).get("script")
     if side_script and side_script not in files:
         found.append(f"peptide script {side_script} is not in the folder")
+    if manifest.get("hooks"):
+        found.append("hook rows name a game's own functions: " + NOT_HERE)
+    if manifest.get("native"):
+        found.append("native parts are for the injections that come with Peptide")
     for name in files:
         if "/" in name or name.startswith("."):
             found.append(f"{name}: files sit directly in the injection's folder")
         if os.path.splitext(name)[1].lower() not in KINDS:
             found.append(f"{name}: an injection holds {', '.join(sorted(KINDS))} files only, never a game's own files")
     return found
+
+
+def problems_in_script(folder, name):
+    """A script here uses Peptide's names only: it does not override or import a game's classes."""
+    with open(os.path.join(folder, name), encoding="utf8") as f:
+        code = strip_comments(f.read())
+    found = []
+    if re.search(r"^\s*import\s+[\w.]+\s*;", code, re.M):
+        found.append(f"{name}: import names a game's own class: " + NOT_HERE)
+    if re.search(r"\bclass\s+\w+\s+extends\b", code) or re.search(r"\boverride\s+function\b", code):
+        found.append(f"{name}: an override replaces a game's own function: " + NOT_HERE)
+    return found
+
+
+def strip_comments(code):
+    code = re.sub(r"/\*.*?\*/", "", code, flags=re.S)
+    return re.sub(r"//[^\n]*", "", code)
 
 
 def what_it_adds(manifest):
@@ -105,6 +130,10 @@ def build():
             continue
         for problem in problems_with(folder_name, manifest, files):
             problems.append(f"{folder_name}: {problem}")
+        for name in files:
+            if name.endswith(".hsx"):
+                for problem in problems_in_script(folder, name):
+                    problems.append(f"{folder_name}: {problem}")
         rows.append({
             "id": folder_name,
             "name": manifest.get("name", ""),

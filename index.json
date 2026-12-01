@@ -12,14 +12,14 @@
     "fraymakers"
    ],
    "changes_match": false,
-   "needs_peptide": "",
+   "needs_peptide": "0.10.0",
    "adds": [
     "command: fps"
    ],
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "0b20371c8769fd9f36b1f4e528edff36d9fffaafadd2e1020ee717f334adbb8b"
+     "sha256": "dee4352cb675edaeb6d76fb7c262ee6bd7dd701d4bea0e9e54c18ece6a662aff"
     },
     {
      "path": "main.hsx",
@@ -39,7 +39,7 @@
     "ssf2"
    ],
    "changes_match": false,
-   "needs_peptide": "",
+   "needs_peptide": "0.10.0",
    "adds": [
     "command: hitcount",
     "panel in Peptide"
@@ -47,7 +47,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "c4726ef0805cfdf750db74a8156f9ac6b7d17fdb7e11157247bb967a340ad872"
+     "sha256": "e846a436300f4a2b9627609e4df503411dd76a778daabc2b14574f9a344c1911"
     },
     {
      "path": "main.hsx",
@@ -67,14 +67,14 @@
     "ssf2"
    ],
    "changes_match": false,
-   "needs_peptide": "",
+   "needs_peptide": "0.10.0",
    "adds": [
     "pictures"
    ],
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "fc4ae90c6856f99c94f2780c96b4a5c3228852ac8a0389f39cf814fc4a369b06"
+     "sha256": "5b0d14df8d087d91c77097cce4f7c1c13911f1e4e1bb9571a67ec2624676f28e"
     },
     {
      "path": "main.hsx",
@@ -98,7 +98,7 @@
     "ssf2"
    ],
    "changes_match": false,
-   "needs_peptide": "",
+   "needs_peptide": "0.10.0",
    "adds": [
     "panel in Peptide",
     "code in Peptide"
@@ -106,7 +106,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "40808dc11f660ee26364be6ad38f24071e33aa1e27d8e4f3f7629e5bbdca0f09"
+     "sha256": "17c6eaa0e2b465ba18db345827357b3226513c1963968182613f296beb143222"
     },
     {
      "path": "main.hsx",
@@ -115,30 +115,6 @@
     {
      "path": "peptide.hsx",
      "sha256": "5a649ba885eb7450c46910374bc5c563399269dfb6e8eae2fc199f22331bfdc8"
-    }
-   ]
-  },
-  {
-   "id": "unlocked-fps-script",
-   "name": "Unlocked FPS (script)",
-   "version": "0.1.0",
-   "author": "Peptide",
-   "category": "Display",
-   "description": "draws movement on every screen refresh, not only on each tick",
-   "engines": [
-    "fraymakers"
-   ],
-   "changes_match": false,
-   "needs_peptide": "",
-   "adds": [],
-   "files": [
-    {
-     "path": "injection.jsonc",
-     "sha256": "0fe96856e170674d9e5734e8d90ca5421178bb78278324b51b332b4416ff9036"
-    },
-    {
-     "path": "main.hsx",
-     "sha256": "9d6f7502c9fa0b255e9795316df4de2c9553586aecd2b9f7bccbf28e2b8e046a"
     }
    ]
   }

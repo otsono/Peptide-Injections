@@ -47,12 +47,21 @@ not accepted, in a script, a comment, a manifest, a readme, a commit message or 
 what is fine:
 
 - the public Fraymakers scripting API, and Peptide's own names (`Peptide.addEventListener`,
-  `PeptideEvent`, `draw`, `getCharacters`). most injections need nothing else.
+  `PeptideEvent`, `draw`, `getCharacters`, the `Peptide.get...` helpers). an injection here
+  uses nothing else.
 - saying what your injection does, in your own words.
-- a script that overrides or imports one of a game's own classes naming that class and
-  function, because it cannot work without the name. it names what it needs and no more, and
-  its comments say what *your* code does, never how the game's code works. prefer an event to
-  an override wherever an event will do. a reviewer may ask you to.
+
+**no overrides and no imports here.** Peptide lets a script override one of a game's own
+functions or import one of its classes, and you are free to make an injection that does for
+yourself. it cannot be listed in this repository, because the script would have to name the
+game's own classes. the checker refuses it.
+
+if your idea needs something the events and helpers do not give you,
+[open an issue on Peptide](https://github.com/otsono/Peptide/issues) and say what you need
+to hear about or reach. someone can then add an event or a helper for it to Peptide, which
+gives it a name of Peptide's own and keeps the game's names out of your script. that is how
+`Peptide.getFrameRate()` and the `FRAME_START` event came to exist. once it is in a Peptide
+release, your injection uses it and can be listed here.
 
 if you learned something about a game's insides while making an injection, it stays on your
 machine. a pull request that includes it will be asked to take it out before it is merged, and
