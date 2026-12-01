@@ -142,8 +142,9 @@
     run its checker, and open a pull request. Anyone is welcome to; the
     <a href="https://github.com/otsono/Peptide-Injections/blob/main/CONTRIBUTING.md">contributing notes</a>
     have the steps and the one rule that is not negotiable: nothing here documents how the games work inside.</p>
-  <p>An injection marked <em>changes the match</em> alters what a match computes: online, both
-    players need it. Peptide checks every file it downloads against the checksum listed here.</p>
+  <p>An injection marked <em>changes the match</em> alters what a match computes, so Peptide
+    keeps the game offline while it is on. Peptide checks every file it downloads against the
+    checksum listed here.</p>
 </div></footer>
 
 <script>
@@ -237,7 +238,7 @@
     body.appendChild(el("p", "", injection.description));
     body.appendChild(tagsOf(injection));
     if (injection.changes_match) {
-      body.appendChild(el("div", "note", "This one changes what a match computes. Online, both players need it or the match falls out of step."));
+      body.appendChild(el("div", "note", "This one changes what a match computes. While it is on, Peptide switches the game's online play off."));
     }
 
     var install = el("a", "install", "Install in Peptide");
