@@ -37,7 +37,7 @@ yours needs something Peptide's events and helpers do not give it,
 of Peptide's own. the full rule is in CONTRIBUTING.md.
 
 an injection that changes what a match computes (moves a fighter, changes damage) must say
-`"changes_match": true`. Peptide keeps the game offline while one is on.
+`"changes_match": true`. Peptide switches online matchmaking off while one is on.
 
 ## how Peptide trusts it
 

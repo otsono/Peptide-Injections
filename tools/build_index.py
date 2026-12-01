@@ -29,7 +29,7 @@ NOT_HERE = ("not accepted in this repository. open an issue on Peptide "
             "given a name of Peptide's own (an event or a helper) that your script uses instead")
 VERSION = re.compile(r"^\d+(\.\d+){1,2}$")
 # ids Peptide keeps for the injections it ships with
-RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors", "offline-only"}
+RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"}
 
 
 def read_jsonc(path):

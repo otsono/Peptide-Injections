@@ -5,7 +5,7 @@
    "id": "fps-meter",
    "name": "FPS meter",
    "version": "0.1.0",
-   "author": "Peptide",
+   "author": "otsono",
    "category": "Display",
    "description": "says how many frames the game drew for the ticks it ran",
    "engines": [
@@ -20,7 +20,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "219f4062e2c9ab6cd10fb55d63dcbb3a1a508f38a5e4ff42c80282e45bb6c215"
+     "sha256": "c26541485483dbe3bbd79d08b70f63f3b5e296bb21f4ba45a6a2ccdb4587fad0"
     },
     {
      "path": "main.hsx",
@@ -32,7 +32,7 @@
    "id": "hit-counter",
    "name": "Hit counter",
    "version": "0.1.0",
-   "author": "Peptide",
+   "author": "otsono",
    "category": "Training",
    "description": "counts the hits each fighter takes",
    "engines": [
@@ -48,7 +48,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "e846a436300f4a2b9627609e4df503411dd76a778daabc2b14574f9a344c1911"
+     "sha256": "d5178172cbb7ca6af19198426640f7e7f56c00e1866a17b4c0f2c79ba4c04f5f"
     },
     {
      "path": "main.hsx",
@@ -60,7 +60,7 @@
    "id": "hit-sound",
    "name": "Hit sound",
    "version": "0.1.0",
-   "author": "Peptide",
+   "author": "otsono",
    "category": "Training",
    "description": "plays a blip each time a hit lands",
    "engines": [
@@ -79,7 +79,7 @@
     },
     {
      "path": "injection.jsonc",
-     "sha256": "13fe709a46ef941d3b1c79e2a205b8ab1422340dfa8a3b8c69625b4efbe5a68d"
+     "sha256": "b6cf6d64be6027872a2a29798f14d1efd33cdef7007d0e83d7c14460e5457e43"
     },
     {
      "path": "main.hsx",
@@ -91,7 +91,7 @@
    "id": "name-tags",
    "name": "Name tags",
    "version": "0.1.0",
-   "author": "Peptide",
+   "author": "otsono",
    "category": "Display",
    "description": "a name tag over each fighter's head",
    "engines": [
@@ -106,7 +106,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "5b0d14df8d087d91c77097cce4f7c1c13911f1e4e1bb9571a67ec2624676f28e"
+     "sha256": "2a210e092d24ee63eddbc2f52f2fd308f8d7ca30e5582bc3e87f640c88a2770f"
     },
     {
      "path": "main.hsx",
@@ -122,7 +122,7 @@
    "id": "obs-scoreboard",
    "name": "OBS scoreboard",
    "version": "0.1.0",
-   "author": "Peptide",
+   "author": "otsono",
    "category": "Streaming",
    "description": "sends the stocks each fighter has lost to a text source in OBS",
    "engines": [
@@ -138,7 +138,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "17c6eaa0e2b465ba18db345827357b3226513c1963968182613f296beb143222"
+     "sha256": "062ba79a5a704e1458c90f7268303569ffd5a4f2fb20aa5c59471626c2e01c25"
     },
     {
      "path": "main.hsx",
