@@ -20,7 +20,61 @@
     },
     {
      "path": "main.hsx",
-     "sha256": "3e66c4e42e1f32b827322bc1365c4ed1a59d3e185ddbdd90fa02b95471d278f9"
+     "sha256": "cba5f298ee58a8a211202a718bd31befd477252b9439d99360b591d73e12d5ea"
+    }
+   ]
+  },
+  {
+   "id": "name-tags",
+   "name": "Name tags",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Display",
+   "description": "a name tag over each fighter's head",
+   "engines": [
+    "fraymakers",
+    "ssf2"
+   ],
+   "changes_match": false,
+   "files": [
+    {
+     "path": "injection.jsonc",
+     "sha256": "fc4ae90c6856f99c94f2780c96b4a5c3228852ac8a0389f39cf814fc4a369b06"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "22c86ee4c5748bf38cb299d5ed38c40536e09bbc8522b63aece25daa3a39dc76"
+    },
+    {
+     "path": "marker.png",
+     "sha256": "33381572d9a4de4fa645927cdaa401e79ee3b90a38407d376b30fd41b748b13a"
+    }
+   ]
+  },
+  {
+   "id": "obs-scoreboard",
+   "name": "OBS scoreboard",
+   "version": "0.1.0",
+   "author": "Peptide",
+   "category": "Streaming",
+   "description": "sends the stocks each fighter has lost to a text source in OBS",
+   "engines": [
+    "fraymakers",
+    "ssf2"
+   ],
+   "changes_match": false,
+   "files": [
+    {
+     "path": "injection.jsonc",
+     "sha256": "40808dc11f660ee26364be6ad38f24071e33aa1e27d8e4f3f7629e5bbdca0f09"
+    },
+    {
+     "path": "main.hsx",
+     "sha256": "6bf1e1dacffc1a0421e2a163a7885b9206ee89a06be8a4623c848e957f619d51"
+    },
+    {
+     "path": "peptide.hsx",
+     "sha256": "5a649ba885eb7450c46910374bc5c563399269dfb6e8eae2fc199f22331bfdc8"
     }
    ]
   }
