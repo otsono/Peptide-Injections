@@ -6,7 +6,8 @@
 
 An injection is a folder named after its id, holding an injection.jsonc and the scripts it
 names. The index repeats what each manifest says and gives a checksum for every file, so
-Peptide can refuse a download that is not the file reviewed here.
+Peptide can refuse a download that is not the file reviewed here. It also repeats built-in.json,
+the injections that come with Peptide, for the page to show.
 """
 import hashlib
 import json
@@ -28,8 +29,18 @@ NOT_HERE = ("not accepted in this repository. open an issue on Peptide "
             "(https://github.com/otsono/Peptide/issues) saying what you need, and it can be "
             "given a name of Peptide's own (an event or a helper) that your script uses instead")
 VERSION = re.compile(r"^\d+(\.\d+){1,2}$")
-# ids Peptide keeps for the injections it ships with
-RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"}
+# the injections Peptide ships with, as its latest release lists them (injections/built-in.json
+# there; the api notes workflow copies it here). they are shown, never installed from here, and
+# their ids are kept for them
+BUILT_IN = os.path.join(ROOT, "built-in.json")
+
+
+def built_in():
+    with open(BUILT_IN, encoding="utf8") as f:
+        return json.load(f).get("injections", [])
+
+
+RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"} | {row["id"] for row in built_in()}
 
 
 def read_jsonc(path):
@@ -156,7 +167,7 @@ def build():
             "adds": what_it_adds(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
         })
-    return {"base": "injections", "injections": rows}, problems
+    return {"base": "injections", "injections": rows, "built_in": built_in()}, problems
 
 
 def main():

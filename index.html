@@ -213,6 +213,7 @@
     var tags = el("div", "tags");
     injection.engines.forEach(function (engine) { tags.appendChild(el("span", "tag game", GAMES[engine] || engine)); });
     tags.appendChild(el("span", "tag", injection.category || "Other"));
+    if (injection.built_in) tags.appendChild(el("span", "tag", "comes with Peptide"));
     if (injection.changes_match) tags.appendChild(el("span", "tag warn", "changes the match"));
     if (injection.needs_peptide) tags.appendChild(el("span", "tag", "needs Peptide " + injection.needs_peptide + "+"));
     return tags;
@@ -274,13 +275,20 @@
       body.appendChild(el("div", "note", "This one changes what a match computes. While it is on, Peptide switches online matchmaking off."));
     }
 
+    var help = el("p", "help");
+    var get = el("a", "", "Get Peptide");
+    get.href = PEPTIDE + "/releases/latest";
+    if (injection.built_in) {
+      help.append("This one comes with Peptide: there is nothing to install. ");
+      help.append(get, ", open it, choose Injections and switch it on.");
+      body.appendChild(help);
+      sheet.showModal();
+      return;
+    }
     var install = el("a", "install", "Install in Peptide");
     install.href = "peptide://install/" + injection.id;
     body.appendChild(install);
-    var help = el("p", "help");
     help.append("Peptide opens and asks before it installs anything. Nothing happened? ");
-    var get = el("a", "", "Get Peptide");
-    get.href = PEPTIDE + "/releases/latest";
     help.append(get, ", or open it and choose Injections.");
     body.appendChild(help);
 
@@ -312,7 +320,8 @@
   fetch("index.json", { cache: "no-store" })
     .then(function (answer) { return answer.json(); })
     .then(function (index) {
-      all = (index.injections || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var own = (index.built_in || []).map(function (injection) { return Object.assign({ built_in: true }, injection); });
+      all = (index.injections || []).concat(own).sort(function (a, b) { return a.name.localeCompare(b.name); });
       draw();
     })
     .catch(function () {
