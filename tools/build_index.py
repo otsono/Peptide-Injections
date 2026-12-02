@@ -6,8 +6,8 @@
 
 An injection is a folder named after its id, holding an injection.jsonc and the scripts it
 names. The index repeats what each manifest says and gives a checksum for every file, so
-Peptide can refuse a download that is not the file reviewed here. It also repeats built-in.json,
-the injections that come with Peptide, for the page to show.
+Peptide can refuse a download that is not the file reviewed here. It also lists the injections
+in built-in/, the ones that come with Peptide, for the page to show.
 """
 import hashlib
 import json
@@ -29,18 +29,12 @@ NOT_HERE = ("not accepted in this repository. open an issue on Peptide "
             "(https://github.com/otsono/Peptide/issues) saying what you need, and it can be "
             "given a name of Peptide's own (an event or a helper) that your script uses instead")
 VERSION = re.compile(r"^\d+(\.\d+){1,2}$")
-# the injections Peptide ships with, as its latest release lists them (injections/built-in.json
-# there; the api notes workflow copies it here). they are shown, never installed from here, and
-# their ids are kept for them
-BUILT_IN = os.path.join(ROOT, "built-in.json")
-
-
-def built_in():
-    with open(BUILT_IN, encoding="utf8") as f:
-        return json.load(f).get("injections", [])
-
-
-RESERVED = {"better-rollback", "unlocked-fps", "fps-limiter-fix", "more-hscript-errors"} | {row["id"] for row in built_in()}
+# the injections Peptide ships with. this folder is where they are kept: Peptide takes a copy of
+# it for each release (tools/sync-built-in.sh there). they are Peptide's own, so they may name
+# native parts, they are shown on the page but never installed from here, and their ids are
+# kept for them
+BUILT_IN = os.path.join(ROOT, "built-in")
+RESERVED = {name for name in os.listdir(BUILT_IN) if os.path.isdir(os.path.join(BUILT_IN, name))}
 
 
 def read_jsonc(path):
@@ -95,6 +89,38 @@ def problems_with(folder_name, manifest, files):
         if os.path.splitext(name)[1].lower() not in KINDS:
             found.append(f"{name}: an injection holds {', '.join(sorted(KINDS))} files only, never a game's own files")
     return found
+
+
+def built_in():
+    """The injections that come with Peptide, as their manifests say, and what is wrong with them."""
+    rows, problems = [], []
+    for folder_name in sorted(RESERVED):
+        folder = os.path.join(BUILT_IN, folder_name)
+        try:
+            manifest = read_jsonc(os.path.join(folder, "injection.jsonc"))
+        except (OSError, ValueError) as error:
+            problems.append(f"built-in/{folder_name}: injection.jsonc does not read ({error})")
+            continue
+        if manifest.get("id") != folder_name:
+            problems.append(f"built-in/{folder_name}: the folder is named after the id")
+        for field in ("name", "version", "author", "category", "description"):
+            if not str(manifest.get(field, "")).strip():
+                problems.append(f"built-in/{folder_name}: {field} is missing")
+        if not VERSION.match(str(manifest.get("version", ""))):
+            problems.append(f"built-in/{folder_name}: version is three numbers, like 1.0.0")
+        if not manifest.get("native"):
+            problems.append(f"built-in/{folder_name}: one that comes with Peptide names a native part")
+        rows.append({
+            "id": folder_name,
+            "name": manifest.get("name", ""),
+            "version": manifest.get("version", ""),
+            "author": manifest.get("author", ""),
+            "category": manifest.get("category", ""),
+            "description": manifest.get("description", ""),
+            "engines": manifest.get("engines", []),
+            "changes_match": manifest.get("changes_match", False),
+        })
+    return rows, problems
 
 
 def problems_in_script(folder, name):
@@ -167,7 +193,8 @@ def build():
             "adds": what_it_adds(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
         })
-    return {"base": "injections", "injections": rows, "built_in": built_in()}, problems
+    own, own_problems = built_in()
+    return {"base": "injections", "injections": rows, "built_in": own}, problems + own_problems
 
 
 def main():

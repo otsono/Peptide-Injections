@@ -1,0 +1,14 @@
+// comes with Peptide. the camera and the pace of drawing are script (main.hsx), to be read and
+// changed. the parts a script is too slow for are Peptide's own, named under "native".
+{
+  "id": "unlocked-fps",
+  "name": "Unlocked FPS",
+  "version": "1.0.1",
+  "author": "otsono",
+  "category": "Display",
+  "description": "Draws the game above 60 FPS on high refresh displays by interpolating motion between ticks. Adds about 17 ms of input delay (one tick).\n> [!WARNING] May cause motion sickness. Turn it off if you feel unwell.",
+  "engines": ["fraymakers"],
+  "changes_match": false,
+  "scripts": ["main.hsx"],
+  "native": ["draw-objects-between-ticks", "fps-limiter-fix"]
+}
