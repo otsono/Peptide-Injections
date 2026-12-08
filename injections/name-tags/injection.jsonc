@@ -3,7 +3,7 @@
 {
   "id": "name-tags",
   "name": "Name tags",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "otsono",
   "category": "Display",
   "description": "Shows a name tag over each fighter.",

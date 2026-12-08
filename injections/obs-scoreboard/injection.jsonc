@@ -8,7 +8,7 @@
 {
   "id": "obs-scoreboard",
   "name": "OBS scoreboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "otsono",
   "category": "Streaming",
   "description": "Sends each fighter's stocks lost to a text source in OBS.",
