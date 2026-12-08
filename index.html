@@ -214,7 +214,8 @@
     injection.engines.forEach(function (engine) { tags.appendChild(el("span", "tag game", GAMES[engine] || engine)); });
     tags.appendChild(el("span", "tag", injection.category || "Other"));
     if (injection.built_in) tags.appendChild(el("span", "tag", "comes with Peptide"));
-    if (injection.changes_match) tags.appendChild(el("span", "tag warn", "changes the match"));
+    if (injection.online_safe === false) tags.appendChild(el("span", "tag warn", "not safe online"));
+    if (injection.online_safe === "fallback") tags.appendChild(el("span", "tag", "online when every player has it"));
     if (injection.needs_peptide) tags.appendChild(el("span", "tag", "needs Peptide " + injection.needs_peptide + "+"));
     return tags;
   }
@@ -271,8 +272,8 @@
     body.appendChild(el("div", "by", "version " + injection.version + " by " + (injection.author || "nobody named")));
     body.appendChild(markdown(injection.description));
     body.appendChild(tagsOf(injection));
-    if (injection.changes_match) {
-      body.appendChild(el("div", "note", "This one changes what a match computes. While it is on, Peptide switches online matchmaking off."));
+    if (injection.online_safe === false) {
+      body.appendChild(el("div", "note", "This one is not safe online: every player needs it. While it is on, Peptide switches online matchmaking off."));
     }
 
     var help = el("p", "help");

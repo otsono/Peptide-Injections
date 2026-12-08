@@ -21,7 +21,7 @@ in somebody's game. expect questions; they are not a no.
 - **readable.** named values instead of bare numbers, one statement to a line, braces on every
   `if`, a comment where the reason is not obvious. somebody else will read it before trusting it.
 - **honest about the match.** if it changes what a match computes (moves a fighter, changes
-  damage), its manifest says `"changes_match": true`. Peptide then switches online matchmaking off
+  damage), its manifest says `"online_safe": false` and `"changes_match": true`. Peptide then switches online matchmaking off
   while it is on, so a stranger's match is not thrown out of step. lobbies still work.
 - **says which Peptide it needs.** if it uses something that came after Peptide's first
   version with injections, its manifest says `"needs_peptide": "<version>"`, so an older

@@ -12,6 +12,7 @@
     "fraymakers",
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false,
    "needs_peptide": "0.10.0",
    "adds": [
@@ -20,7 +21,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "477fdb12c1602715f8fd6c41dffc593c60e0862e077361b2d47690f89caa7b9e"
+     "sha256": "5f78a1f6704d3b9ab419882a5a1f67246282c204842adc9cc4844565c472a990"
     },
     {
      "path": "main.hsx",
@@ -39,6 +40,7 @@
     "fraymakers",
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false,
    "needs_peptide": "0.10.0",
    "adds": [
@@ -48,7 +50,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "a6e6a48bcbff7521c903e6c8dbca711d160c50344a72aacf4ae1d88b89aaad30"
+     "sha256": "341a4cc675aec62b1d08023231d5ae8a59565b60f4b44215ff869f9eae4a5011"
     },
     {
      "path": "main.hsx",
@@ -67,6 +69,7 @@
     "fraymakers",
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false,
    "needs_peptide": "0.10.0",
    "adds": [
@@ -79,7 +82,7 @@
     },
     {
      "path": "injection.jsonc",
-     "sha256": "e8da5503abaeea336ebe238236246175aed510e646ee7a3fe5028521b6c597d5"
+     "sha256": "aa4c0520c35ccfeb7d1e4b2d57fb6a5e955dbd796ae072ffbf82db435eae66be"
     },
     {
      "path": "main.hsx",
@@ -98,6 +101,7 @@
     "fraymakers",
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false,
    "needs_peptide": "0.10.0",
    "adds": [
@@ -106,7 +110,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "13060f9886c973c073165afcfc30596b0fb1318dbdae1f85839ec17ae03b4d4c"
+     "sha256": "2c3fd1bf9ff6662f44d3341867e1db663139a37b8b4a5f5a9f759bceb21df5a1"
     },
     {
      "path": "main.hsx",
@@ -129,6 +133,7 @@
     "fraymakers",
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false,
    "needs_peptide": "0.10.0",
    "adds": [
@@ -138,7 +143,7 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "8a47aa3d32b7fde596a1f86a29daf6dc2d84ac73d54a89a187989ee822f3ae34"
+     "sha256": "0803f2da5e589b665c248df3a22f09c7708131ba6844ef46c4facd0bd9cb03e2"
     },
     {
      "path": "main.hsx",
@@ -154,62 +159,80 @@
  "built_in": [
   {
    "id": "better-rollback",
-   "name": "Better Rollback",
-   "version": "1.1.1",
+   "name": "Faster Local Rollbacks",
+   "version": "1.2.0",
    "author": "otsono",
    "category": "Netplay",
-   "description": "Skips re-simulating frames the game already predicted right, keeps extra saved states so a wrong prediction replays less, and stops sounds restarting on rollback. Online, a burst of lost packets freezes the match for 3 seconds before the game asks for what's missing: this asks after about 10 frames, and sends more controls history in every packet so the other player recovers faster too. Also fixes the FPS cap running slow with vsync off (the FPS Limiter Fix).\n*Tested offline only so far.*",
+   "description": "Increases performance on your side while playing rollback. This is online-safe; it doesn't touch what's sent between players.\n\n* Fixes a bug causing 3-second freezes after a lag spike (now about 10 frames)\n* Skips re-simulating frames the game already guessed right\n* Keeps your game in step with your opponent's so drift doesn't build into freezes\n* Sounds no longer stutter\n* FPS limiter bugs are fixed\n\n\u26a0\ufe0f For the best results, combine it with GGPO-Inspired Rollback Netcode.",
    "engines": [
     "fraymakers"
    ],
+   "online_safe": true,
    "changes_match": false
   },
   {
    "id": "fix-engine-slowdowns",
    "name": "Fix Engine Slowdowns",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "otsono",
    "category": "Performance",
    "description": "Stops the game redoing work on every frame: a fighter's costume colours are applied once to each picture, not again every frame it stays on screen, and ground checks stop making throwaway objects on every call. Helps most on slower computers and in matches with many fighters.\n*Not tested in a match yet.*",
    "engines": [
     "ssf2"
    ],
+   "online_safe": true,
    "changes_match": false
   },
   {
    "id": "fps-limiter-fix",
    "name": "FPS Limiter Fix",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "otsono",
    "category": "Display",
    "description": "Fixes a bug in the game's FPS cap that makes it run up to ~25% slower than it's set to. Only matters with vsync off.",
    "engines": [
     "fraymakers"
    ],
+   "online_safe": true,
+   "changes_match": false
+  },
+  {
+   "id": "ggpo-inspired-netcode",
+   "name": "GGPO-Inspired Rollback Netcode",
+   "version": "1.0.0",
+   "author": "otsono",
+   "category": "Netplay",
+   "description": "Changes what's sent between players to work the way GGPO and Slippi do. Requires both players to have this enabled, otherwise it falls back to the game's normal netcode (which Faster Local Rollbacks improves).\n\n* Each side says which frames it has, and every packet carries everything the other side is still missing\n* After a lag spike the match resumes on the first packet that gets through, with no waiting to ask\n* Sounds no longer stutter\n* FPS limiter bugs are fixed\n\n\u26a0\ufe0f For the best results, combine it with Faster Local Rollbacks.\n\nInspired by GGPO/Slippi, not affiliated or ported from it.",
+   "engines": [
+    "fraymakers"
+   ],
+   "online_safe": "fallback",
    "changes_match": false
   },
   {
    "id": "more-hscript-errors",
    "name": "More Hscript Errors",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "otsono",
    "category": "Debugging",
    "description": "Shows script errors the game normally hides, with line numbers, in the in-game console.",
    "engines": [
     "fraymakers"
    ],
+   "online_safe": true,
    "changes_match": false
   },
   {
    "id": "unlocked-fps",
    "name": "Unlocked FPS",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "author": "otsono",
    "category": "Display",
    "description": "Draws the game above 60 FPS on high refresh displays by interpolating motion between ticks. Adds about 17 ms of input delay (one tick).\n> [!WARNING] May cause motion sickness. Turn it off if you feel unwell.",
    "engines": [
     "fraymakers"
    ],
+   "online_safe": true,
    "changes_match": false
   }
  ]

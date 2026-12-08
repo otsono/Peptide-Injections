@@ -14,7 +14,7 @@
   "description": "Sends each fighter's stocks lost to a text source in OBS.",
   "needs_peptide": "0.10.0",
   "engines": ["fraymakers", "ssf2"],
-  "changes_match": false,
+  "online_safe": true,
   "scripts": ["main.hsx"],
   "peptide": {
     "script": "peptide.hsx",

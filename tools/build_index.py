@@ -58,8 +58,13 @@ def problems_with(folder_name, manifest, files):
     engines = manifest.get("engines") or []
     if not engines or not set(engines) <= ENGINES:
         found.append(f"engines must name some of {sorted(ENGINES)}")
-    if not isinstance(manifest.get("changes_match"), bool):
-        found.append("changes_match must be true or false")
+    online = manifest.get("online_safe")
+    if online not in (True, False, "fallback"):
+        found.append('online_safe must be true, false or "fallback"')
+    if online is False and manifest.get("changes_match") is not True:
+        # Peptide before online_safe only reads changes_match: without it, an older Peptide
+        # would leave matchmaking on
+        found.append('online_safe false also needs "changes_match": true, for older Peptide')
     needs = manifest.get("needs_peptide", "")
     if needs and not VERSION.match(str(needs)):
         found.append(f"needs_peptide is {needs!r}: it is a Peptide version, like 0.10.0")
@@ -118,7 +123,8 @@ def built_in():
             "category": manifest.get("category", ""),
             "description": manifest.get("description", ""),
             "engines": manifest.get("engines", []),
-            "changes_match": manifest.get("changes_match", False),
+            "online_safe": manifest.get("online_safe", False),
+            "changes_match": manifest.get("online_safe", False) is False,
         })
     return rows, problems
 
@@ -188,7 +194,8 @@ def build():
             "category": manifest.get("category", ""),
             "description": manifest.get("description", ""),
             "engines": manifest.get("engines", []),
-            "changes_match": manifest.get("changes_match", False),
+            "online_safe": manifest.get("online_safe", False),
+            "changes_match": manifest.get("online_safe", False) is False,
             "needs_peptide": manifest.get("needs_peptide", ""),
             "adds": what_it_adds(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],

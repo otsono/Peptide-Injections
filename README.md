@@ -37,7 +37,9 @@ yours needs something Peptide's events and helpers do not give it,
 of Peptide's own. the full rule is in CONTRIBUTING.md.
 
 an injection that changes what a match computes (moves a fighter, changes damage) must say
-`"changes_match": true`. Peptide switches online matchmaking off while one is on.
+`"online_safe": false` and `"changes_match": true`. Peptide switches online matchmaking off while
+one is on. one that only does its work when every player has it, and plays like the plain game
+otherwise, says `"online_safe": "fallback"`.
 
 ## how Peptide trusts it
 
