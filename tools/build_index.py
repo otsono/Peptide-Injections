@@ -8,14 +8,22 @@ An injection is a folder named after its id, holding an injection.jsonc and the 
 names. The index repeats what each manifest says and gives a checksum for every file, so
 Peptide can refuse a download that is not the file reviewed here. It also lists the injections
 in built-in/, the ones that come with Peptide, for the page to show.
+
+Each row also lists the injection's older versions, read from main's history, each with the files
+of the last commit that held it. Peptide installs the newest version it can run, so a Peptide too
+old for the latest still gets the last one made for it. The history has to be all there: a
+shallow clone writes an index with no older versions.
 """
 import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# where an older version's files are read from: this repository at the commit that held them
+RAW = "https://raw.githubusercontent.com/otsono/Peptide-Injections"
 FOLDER = os.path.join(ROOT, "injections")
 INDEX = os.path.join(ROOT, "index.json")
 ENGINES = {"fraymakers", "ssf2"}
@@ -168,6 +176,52 @@ def sha256_of(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def listing(manifest):
+    """What the index says of one version of an injection, from its manifest."""
+    return {
+        "version": manifest.get("version", ""),
+        "description": manifest.get("description", ""),
+        "engines": manifest.get("engines", []),
+        "online_safe": manifest.get("online_safe", False),
+        "changes_match": manifest.get("online_safe", False) is False,
+        "needs_peptide": manifest.get("needs_peptide", ""),
+        "adds": what_it_adds(manifest),
+    }
+
+
+def numbers(version):
+    return [int(part) if part.isdigit() else 0 for part in str(version).split(".")]
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+def older_versions(folder_name, version):
+    """The versions of an injection before this one, newest first, each as the last commit on
+    main that held it left it."""
+    path = f"injections/{folder_name}"
+    try:
+        commits = git("log", "--first-parent", "--format=%H", "HEAD", "--", path).decode().split()
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    rows, seen = [], {version}
+    for commit in commits:
+        try:
+            text = git("show", f"{commit}:{path}/injection.jsonc").decode("utf8")
+            manifest = json.loads("".join(line for line in text.splitlines(True) if not line.lstrip().startswith("//")))
+        except (subprocess.CalledProcessError, UnicodeDecodeError, ValueError):
+            continue
+        old = manifest.get("version", "")
+        if old in seen or not VERSION.match(str(old)) or numbers(old) >= numbers(version):
+            continue
+        seen.add(old)
+        names = git("ls-tree", "--name-only", f"{commit}:{path}").decode().split("\n")
+        files = [{"path": n, "sha256": hashlib.sha256(git("show", f"{commit}:{path}/{n}")).hexdigest()} for n in sorted(names) if n]
+        rows.append({**listing(manifest), "files": files, "base": f"{RAW}/{commit}/injections"})
+    return rows
+
+
 def build():
     rows, problems = [], []
     for folder_name in sorted(os.listdir(FOLDER)):
@@ -189,16 +243,11 @@ def build():
         rows.append({
             "id": folder_name,
             "name": manifest.get("name", ""),
-            "version": manifest.get("version", ""),
             "author": manifest.get("author", ""),
             "category": manifest.get("category", ""),
-            "description": manifest.get("description", ""),
-            "engines": manifest.get("engines", []),
-            "online_safe": manifest.get("online_safe", False),
-            "changes_match": manifest.get("online_safe", False) is False,
-            "needs_peptide": manifest.get("needs_peptide", ""),
-            "adds": what_it_adds(manifest),
+            **listing(manifest),
             "files": [{"path": n, "sha256": sha256_of(os.path.join(folder, n))} for n in files],
+            "older": older_versions(folder_name, manifest.get("version", "")),
         })
     own, own_problems = built_in()
     return {"base": "injections", "injections": rows, "built_in": own}, problems + own_problems
