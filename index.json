@@ -4,9 +4,9 @@
   {
    "id": "fps-meter",
    "name": "FPS meter",
-   "version": "0.1.0",
    "author": "otsono",
    "category": "Display",
+   "version": "0.1.0",
    "description": "Measures the frames the game actually draws against the ticks it runs.",
    "engines": [
     "fraymakers",
@@ -27,14 +27,15 @@
      "path": "main.hsx",
      "sha256": "153277f4689126eccd25e475cdb040b3c993575c962bc88917a3301ad73eb8ab"
     }
-   ]
+   ],
+   "older": []
   },
   {
    "id": "hit-counter",
    "name": "Hit counter",
-   "version": "0.1.0",
    "author": "otsono",
    "category": "Training",
+   "version": "0.1.0",
    "description": "Counts the hits each fighter takes.",
    "engines": [
     "fraymakers",
@@ -56,14 +57,15 @@
      "path": "main.hsx",
      "sha256": "cba5f298ee58a8a211202a718bd31befd477252b9439d99360b591d73e12d5ea"
     }
-   ]
+   ],
+   "older": []
   },
   {
    "id": "hit-sound",
    "name": "Hit sound",
-   "version": "0.1.0",
    "author": "otsono",
    "category": "Training",
+   "version": "0.1.0",
    "description": "Plays a blip when a hit lands.",
    "engines": [
     "fraymakers",
@@ -88,14 +90,15 @@
      "path": "main.hsx",
      "sha256": "3b3cf513bb9a21b831a9e5314136627d08698c365087f537c118293fbd64dfb6"
     }
-   ]
+   ],
+   "older": []
   },
   {
    "id": "name-tags",
    "name": "Name tags",
-   "version": "0.1.1",
    "author": "otsono",
    "category": "Display",
+   "version": "0.1.1",
    "description": "Shows a name tag over each fighter.",
    "engines": [
     "fraymakers",
@@ -120,14 +123,45 @@
      "path": "marker.png",
      "sha256": "33381572d9a4de4fa645927cdaa401e79ee3b90a38407d376b30fd41b748b13a"
     }
+   ],
+   "older": [
+    {
+     "version": "0.1.0",
+     "description": "Shows a name tag over each fighter.",
+     "engines": [
+      "fraymakers",
+      "ssf2"
+     ],
+     "online_safe": true,
+     "changes_match": false,
+     "needs_peptide": "0.10.0",
+     "adds": [
+      "pictures"
+     ],
+     "files": [
+      {
+       "path": "injection.jsonc",
+       "sha256": "2c3fd1bf9ff6662f44d3341867e1db663139a37b8b4a5f5a9f759bceb21df5a1"
+      },
+      {
+       "path": "main.hsx",
+       "sha256": "f0c62fc33385a19582e16163ad781f6a2e36c7a148cf63adee727e02d43436d0"
+      },
+      {
+       "path": "marker.png",
+       "sha256": "33381572d9a4de4fa645927cdaa401e79ee3b90a38407d376b30fd41b748b13a"
+      }
+     ],
+     "base": "https://raw.githubusercontent.com/otsono/Peptide-Injections/8244870a730e3f0db99262b492d189bc31e01504/injections"
+    }
    ]
   },
   {
    "id": "obs-scoreboard",
    "name": "OBS scoreboard",
-   "version": "0.1.1",
    "author": "otsono",
    "category": "Streaming",
+   "version": "0.1.1",
    "description": "Sends each fighter's stocks lost to a text source in OBS.",
    "engines": [
     "fraymakers",
@@ -152,6 +186,38 @@
     {
      "path": "peptide.hsx",
      "sha256": "5a649ba885eb7450c46910374bc5c563399269dfb6e8eae2fc199f22331bfdc8"
+    }
+   ],
+   "older": [
+    {
+     "version": "0.1.0",
+     "description": "Sends each fighter's stocks lost to a text source in OBS.",
+     "engines": [
+      "fraymakers",
+      "ssf2"
+     ],
+     "online_safe": true,
+     "changes_match": false,
+     "needs_peptide": "0.10.0",
+     "adds": [
+      "panel in Peptide",
+      "code in Peptide"
+     ],
+     "files": [
+      {
+       "path": "injection.jsonc",
+       "sha256": "0803f2da5e589b665c248df3a22f09c7708131ba6844ef46c4facd0bd9cb03e2"
+      },
+      {
+       "path": "main.hsx",
+       "sha256": "6bf1e1dacffc1a0421e2a163a7885b9206ee89a06be8a4623c848e957f619d51"
+      },
+      {
+       "path": "peptide.hsx",
+       "sha256": "5a649ba885eb7450c46910374bc5c563399269dfb6e8eae2fc199f22331bfdc8"
+      }
+     ],
+     "base": "https://raw.githubusercontent.com/otsono/Peptide-Injections/8244870a730e3f0db99262b492d189bc31e01504/injections"
     }
    ]
   }

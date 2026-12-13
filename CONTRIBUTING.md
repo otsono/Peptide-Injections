@@ -25,7 +25,8 @@ in somebody's game. expect questions; they are not a no.
   while it is on, so a stranger's match is not thrown out of step. lobbies still work.
 - **says which Peptide it needs.** if it uses something that came after Peptide's first
   version with injections, its manifest says `"needs_peptide": "<version>"`, so an older
-  Peptide tells its user to update instead of failing in the game.
+  Peptide tells its user to update instead of failing in the game. an older Peptide is offered
+  the newest version it can run instead, so raise `version` along with `needs_peptide`.
 - **nothing loaded during a match.** pictures are listed under `"images"` and sounds under
   `"sounds"`, and both are loaded before the match starts.
 - **its own work.** only what you wrote or have the right to share.
