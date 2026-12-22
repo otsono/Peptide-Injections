@@ -121,8 +121,8 @@ def built_in():
                 problems.append(f"built-in/{folder_name}: {field} is missing")
         if not VERSION.match(str(manifest.get("version", ""))):
             problems.append(f"built-in/{folder_name}: version is three numbers, like 1.0.0")
-        if not manifest.get("native"):
-            problems.append(f"built-in/{folder_name}: one that comes with Peptide names a native part")
+        if not manifest.get("native") and not manifest.get("scripts"):
+            problems.append(f"built-in/{folder_name}: it names no native part and no script")
         rows.append({
             "id": folder_name,
             "name": manifest.get("name", ""),
