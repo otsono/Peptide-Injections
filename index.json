@@ -35,7 +35,7 @@
    "name": "Hit counter",
    "author": "otsono",
    "category": "Training",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "description": "Counts the hits each fighter takes.",
    "engines": [
     "fraymakers",
@@ -51,14 +51,41 @@
    "files": [
     {
      "path": "injection.jsonc",
-     "sha256": "341a4cc675aec62b1d08023231d5ae8a59565b60f4b44215ff869f9eae4a5011"
+     "sha256": "fc93daec2c3a47d59405df806a1ba628639cb4eac8fc145f30d66a715bcb55db"
     },
     {
      "path": "main.hsx",
-     "sha256": "cba5f298ee58a8a211202a718bd31befd477252b9439d99360b591d73e12d5ea"
+     "sha256": "20adc1ec1aac53cf15a794499ee653eb17ed03f8281e16d299db2439943f0fb0"
     }
    ],
-   "older": []
+   "older": [
+    {
+     "version": "0.1.0",
+     "description": "Counts the hits each fighter takes.",
+     "engines": [
+      "fraymakers",
+      "ssf2"
+     ],
+     "online_safe": true,
+     "changes_match": false,
+     "needs_peptide": "0.10.0",
+     "adds": [
+      "command: hitcount",
+      "panel in Peptide"
+     ],
+     "files": [
+      {
+       "path": "injection.jsonc",
+       "sha256": "341a4cc675aec62b1d08023231d5ae8a59565b60f4b44215ff869f9eae4a5011"
+      },
+      {
+       "path": "main.hsx",
+       "sha256": "cba5f298ee58a8a211202a718bd31befd477252b9439d99360b591d73e12d5ea"
+      }
+     ],
+     "base": "https://raw.githubusercontent.com/otsono/Peptide-Injections/8244870a730e3f0db99262b492d189bc31e01504/injections"
+    }
+   ]
   },
   {
    "id": "hit-sound",
@@ -291,10 +318,10 @@
   {
    "id": "more-hscript-errors",
    "name": "More Hscript Errors",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "author": "otsono",
    "category": "Debugging",
-   "description": "Shows script errors the game normally hides, with line numbers, in the in-game console. A call to a missing method names the method. A long log in the console no longer slows the game.",
+   "description": "Shows every script error in the in-game console, with the mod, script and line. Without it, the game hides the ones from mods in your custom folder. A call to a missing method names the method, and content that cannot be loaded is named. A long log in the console no longer slows the game.",
    "engines": [
     "fraymakers"
    ],
